@@ -1,0 +1,27 @@
+[Unit]
+Description=RBS STORE — оптовый магазин (Next.js)
+After=network.target
+
+[Service]
+Type=simple
+User=store
+Group=store
+WorkingDirectory=/opt/store-rbs
+EnvironmentFile=/opt/store-rbs/.env.production
+Environment=NODE_ENV=production
+Environment=PORT=3000
+ExecStart=/usr/bin/npm start
+Restart=always
+RestartSec=3
+StandardOutput=append:/var/log/store-rbs.log
+StandardError=append:/var/log/store-rbs.log
+
+# Приложение пишет только в свой каталог (data/db.json, public/products).
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/store-rbs
+
+[Install]
+WantedBy=multi-user.target
